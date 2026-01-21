@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior Design 3D Visualization</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        /* Header */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #3498db;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('final01.jpeg') no-repeat center center/cover;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Portfolio Section */
+        .portfolio {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: #7f8c8d;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 0.5rem 1.5rem;
+            margin: 0 0.5rem 0.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .portfolio-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            background-color: white;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+        
+        .portfolio-info h3 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+        
+        .portfolio-info p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .portfolio-category {
+            display: inline-block;
+            background-color: #f1f1f1;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            color: #7f8c8d;
+        }
+        
+        /* Process Section */
+        .process {
+            padding: 5rem 5%;
+            background-color: #f1f1f1;
+        }
+        
+        .process-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+        
+        .process-step {
+            flex: 1;
+            min-width: 250px;
+            margin: 1rem;
+            text-align: center;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        .step-icon {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+        
+        .process-step h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin: 2rem 0;
+        }
+        
+        .footer-links li {
+            margin: 0 1rem;
+        }
+        
+        .footer-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: #3498db;
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .modal-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .process-steps {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo"> INTERIOR DESIGN SAMPLE
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Interior Design 3D Visualization</h1>
+            <p>Showcasing the complete process from Maya viewport to final renders with detailed textures</p>
+            <a href="#portfolio" class="btn">View sample interior design</a>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="section-title">
+            <h2>My Interior Design sample Project</h2>
+            <p>Explore the full process of creating stunning interior spaces using Maya</p>
+        </div>
+        
+
+        <div class="portfolio-grid">
+            <!-- Viewport Images -->
+            <div class="portfolio-item" data-category="viewport">
+                <img src="viewport01.jpeg" alt="Maya Viewport - Master Bedroom" class="portfolio-img">
+                <div class="portfolio-info">
+                    <h3>Master Bedroom</h3>
+                    <p>Default material view showing the geometry structure in Maya viewport</p>
+                    <span class="portfolio-category">Viewport</span>
+                </div>
+            </div>
+            
+            <!-- Texture Images -->
+            <div class="portfolio-item" data-category="textures">
+                <img src="texture01.jpeg" alt="Texture Details - Wood Material" class="portfolio-img">
+                <div class="portfolio-info">
+                    <h3>Master Bedroom</h3>
+                    <p>Texture view of realistic applied to furniture</p>
+                    <span class="portfolio-category">Textures</span>
+                </div>
+            </div>
+            
+            <!-- Final Render Images -->
+            <div class="portfolio-item" data-category="final">
+                <img src="final01.jpeg" alt="Final Render - Modern Living Room" class="portfolio-img">
+                <div class="portfolio-info">
+                    <h3>Master Bedroom</h3>
+                    <p>Photorealistic render with lighting, materials and post-processing</p>
+                    <span class="portfolio-category">Final Render</span>
+                </div>
+            </div>
+            
+            <!-- More items would go here -->
+            <div class="portfolio-item" data-category="viewport">
+                <img src="viewport02.jpeg" alt="Maya Viewport - Kitchen Design" class="portfolio-img">
+                <div class="portfolio-info">
+                    <h3>Master Bedroom</h3>
+                    <p>Default material view showing the geometry structure in Maya viewport</p>
+                    <span class="portfolio-category">Viewport</span>
+                </div>
+            </div>
+            
+            <div class="portfolio-item" data-category="textures">
+                <img src="texture02.jpeg" alt="Texture Details - Marble Countertop" class="portfolio-img">
+                <div class="portfolio-info">
+                    <h3>Master Bedroom</h3>
+                    <p>Texture view of realistic applied to furniture</p>
+                    <span class="portfolio-category">Textures</span>
+                </div>
+            </div>
+            
+            <div class="portfolio-item" data-category="final">
+                <img src="final02.jpeg" alt="Final Render - Kitchen Design" class="portfolio-img">
+                <div class="portfolio-info">
+                    <h3>Master Bedroom</h3>
+                    <p>Photorealistic render with lighting, materials and post-processing</p>
+                    <span class="portfolio-category">Final Render</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process">
+        <div class="process-container">
+            <div class="section-title">
+                <h2>My 3D Design Process</h2>
+                <p>From initial concept to final photorealistic render</p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-icon">📐</div>
+                    <h3>Modeling in Viewport</h3>
+                    <p>Creating the basic geometry and layout of the interior space using Maya's powerful modeling tools.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-icon">🎨</div>
+                    <h3>Texturing & Materials</h3>
+                    <p>Applying realistic materials and textures to surfaces for authentic visual representation.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-icon">💡</div>
+                    <h3>Lighting Setup</h3>
+                    <p>Carefully placing lights to create the desired mood and atmosphere in the scene.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-icon">🖼️</div>
+                    <h3>Final Render</h3>
+                    <p>Producing high-quality photorealistic images with advanced rendering techniques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h2>Interior Design 3D Visualization</h2>
+            <p>Showcasing the complete workflow from Maya viewport to final renders</p>
+            
+
+            
+            <div class="copyright">
+                &copy; 2026 Interior design sample. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Image Viewing -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <img src="" alt="" class="modal-img">
+        </div>
+    </div>
+
+    <script>
+        // Portfolio Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+        
+        // Modal Functionality
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.querySelector('.modal-img');
+        const closeBtn = document.querySelector('.close-btn');
+        
+        // Open modal when clicking on portfolio items
+        portfolioItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const imgSrc = item.querySelector('.portfolio-img').getAttribute('src');
+                modalImg.setAttribute('src', imgSrc);
+                modal.style.display = 'flex';
+            });
+        });
+        
+        // Close modal
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside the image
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
